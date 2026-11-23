@@ -251,9 +251,10 @@ p {
     color: var(--color-texto-suave);
 }
 
+/* 1. En la sección Catálogo, Filtros y Grid: evita desbordamiento en móviles < 360px */
 .catalogo-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
     gap: 1.5rem;
 }
 
@@ -547,6 +548,16 @@ footer p {
    Punto de ruptura útil para pantallas pequeñas / móvil (<= 600px)
    ========================================================================== */
 @media (max-width: 600px) {
+
+    /* Ajuste de márgenes exteriores en móvil para ganar espacio útil */
+    header {
+        padding: 1rem;
+    }
+
+    main {
+        padding: 1.25rem 1rem;
+    }
+
     /* Cabecera apilada y centrada */
     .contenedor-cabecera {
         flex-direction: column;
@@ -555,6 +566,22 @@ footer p {
 
     nav ul {
         justify-content: center;
+    }
+
+    /* Adaptación de filtros en catalogo.html: apilados a ancho completo */
+    .barra-filtros {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .barra-filtros .campo {
+        flex: auto;
+        width: 100%;
+    }
+
+    .barra-filtros .btn {
+        width: 100%;
+        margin-top: 0.25rem;
     }
 
     /* Reorganización de filas en carrito.html para evitar apretones */
