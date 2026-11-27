@@ -51,3 +51,20 @@ Se ha seleccionado la página catalogo.html (Catálogo de instalaciones deportiv
 6. Resumen de cambios realizados
 • Sustitución de minmax(290px, 1fr) por minmax(min(100%, 270px), 1fr) en .catalogo-grid para eliminar cualquier riesgo de desbordamiento horizontal en móviles estrechos.
 • Incorporación de reglas responsive para .barra-filtros, .barra-filtros .campo, .barra-filtros .btn, header y main dentro del punto de ruptura @media (max-width: 600px).
+
+
+
+Documentación Ejercicio 2 – Comprobación a 200 % de zoom y viewport de 320 px
+
+• Página y tarea probadas: Página carrito.html (Mi Reserva). Tarea: modificar la duración en horas de una pista reservada (usando los botones - y +) y verificar el subtotal y el total estimado.
+• Condición de prueba: Viewport estrecho de 320 píxeles CSS en herramientas de desarrollo (DevTools) y ampliación de pantalla al 200 % de zoom en navegador de escritorio.
+• Problema detectado: En un ancho de 320px (y con zoom al 200 %), el contenedor .controles-cantidad disponía los botones -, el texto de horas y el botón + en una sola línea sin flex-wrap: wrap y con áreas táctiles reducidas (padding: 0.35rem 0.75rem), lo que dejaba poco margen de separación en pantallas muy estrechas y dificultaba pulsar con precisión los controles de ajuste. Asimismo, el título h1 de la cabecera ocupaba excesiva altura vertical en 320px.
+• Cambio realizado: Se añadió una media query específica @media (max-width: 400px) en css/estilos.css para:
+	1. Permitir el salto de línea flexible (flex-wrap: wrap) y centrado en .controles-cantidad, ampliando además el tamaño mínimo táctil de los botones - y + a 44x44px (min-width: 44px; min-height: 44px).
+	2. Ajustar ligeramente el tamaño de fuente de header h1 (1.2rem) y el espaciado de los enlaces de navegación (nav a) sin ocultar ningún enlace ni control.
+• Resultado tras el cambio: Al repetir la prueba a 320px y al 200 % de zoom, todos los controles siguen visibles y accesibles, los botones - y + se pulsan cómodamente sin solaparse ni provocar desplazamiento lateral, y la tarea de ajustar horas y revisar el importe total se completa sin dificultad.
+• Contenido con desplazamiento horizontal por naturaleza: En esta página (y en el resto del sitio) ningún elemento requiere desplazamiento horizontal, ya que todos los bloques, formularios y tarjetas se adaptan verticalmente al ancho disponible.
+
+[Captura pantalla – Antes de la corrección 200% zoom](img/captura1.png)
+
+
