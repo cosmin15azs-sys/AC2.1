@@ -2,25 +2,68 @@
    Hoja de estilos común - Polideportivo Municipal Tres Cantos (DIW)
    Cumplimiento WCAG AA (contrastes >= 4.5:1 texto, >= 3:1 bordes y foco)
    ========================================================================== */
-
 :root {
+    /* 5 colores principales (Tema Claro por defecto) */
     --color-primario: #0056b3;
-    /* Contraste 7,04:1 sobre blanco */
+    /* Botones principales y acentos */
     --color-primario-oscuro: #003366;
-    /* Contraste 12,63:1 sobre blanco */
+    /* Hover, títulos h2, precios y legends */
     --color-fondo: #ffffff;
-    --color-secundario: #f4f6f9;
-    --color-destacado-bg: #eef5fc;
+    /* Fondo general de página */
+    --color-superficie: #f4f6f9;
+    /* Fondo de hero, filtros, sub-fieldset y total */
     --color-texto: #222222;
-    /* Contraste 15,91:1 sobre blanco */
+    /* Texto principal */
+
+    /* Variables de soporte para controles, tarjetas y accesibilidad WCAG AA */
     --color-texto-suave: #4a4a4a;
-    /* Contraste 8,86:1 sobre blanco */
+    --color-texto-inverso: #ffffff;
+    --color-fondo-control: #ffffff;
+    /* Fondo de tarjetas, inputs, selects y textareas */
+    --color-destacado-bg: #eef5fc;
     --color-borde: #767676;
-    /* Contraste 4,54:1 sobre blanco (> 3:1) */
+    /* Contraste >= 3:1 sobre claro */
     --color-foco: #8a3600;
-    /* Contraste 6,41:1 sobre blanco (> 3:1) */
+    /* Foco visible de alto contraste */
     --color-aviso-bg: #fff8e6;
     --color-aviso-borde: #8a5a00;
+    --color-deshabilitado: #595959;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        /* Redefinición de los 5 colores principales (Tema Oscuro) */
+        --color-primario: #3b82f6;
+        /* Azul luminoso para botones y controles */
+        --color-primario-oscuro: #93c5fd;
+        /* Azul claro para títulos h2, precios y legends */
+        --color-fondo: #12161c;
+        /* Fondo general oscuro */
+        --color-superficie: #1c222b;
+        /* Fondo de bloques secundarios y sub-fieldsets */
+        --color-texto: #f1f5f9;
+        /* Texto principal claro */
+
+        /* Adaptación de controles, bordes y foco para modo oscuro */
+        --color-texto-suave: #cbd5e1;
+        --color-texto-inverso: #0f172a;
+        /* Texto oscuro sobre botones azul claro */
+        --color-fondo-control: #242b36;
+        /* Fondo oscuro para inputs, selects y tarjetas */
+        --color-destacado-bg: #1e293b;
+        --color-borde: #94a3b8;
+        /* Borde claro con contraste >= 4.5:1 */
+        --color-foco: #fbbf24;
+        /* Contorno de foco ámbar visible en oscuro */
+        --color-aviso-bg: #2d2410;
+        --color-aviso-borde: #f59e0b;
+        --color-deshabilitado: #64748b;
+    }
+
+    /* Indica al navegador que renderice iconos nativos (como el calendario del input date) en oscuro */
+    html {
+        color-scheme: dark;
+    }
 }
 
 /* Modelo de caja global */
@@ -55,12 +98,11 @@ img {
     display: block;
 }
 
-
 /* ==========================================================================
    Cabecera y Navegación Principal (Flexbox)
    ========================================================================== */
 header {
-    background-color: var(--color-primario);
+    background-color: #004494;
     color: #ffffff;
     padding: 1rem 1.5rem;
 }
@@ -97,12 +139,12 @@ nav a {
 }
 
 nav a:hover {
-    background-color: var(--color-primario-oscuro);
+    background-color: #00264d;
 }
 
 /* Indicador del apartado actual (no dependiente solo del color) */
 nav a.activo {
-    background-color: var(--color-primario-oscuro);
+    background-color: #00264d;
     border-bottom: 3px solid #ffffff;
 }
 
@@ -139,7 +181,7 @@ p {
 .btn {
     display: inline-block;
     background-color: var(--color-primario);
-    color: #ffffff;
+    color: var(--color-texto-inverso);
     border: 2px solid var(--color-primario);
     padding: 0.6rem 1.1rem;
     font-size: 1rem;
@@ -153,12 +195,13 @@ p {
 .btn:not(:disabled):hover {
     background-color: var(--color-primario-oscuro);
     border-color: var(--color-primario-oscuro);
+    color: var(--color-texto-inverso);
 }
 
 /* Variante reutilizable: Botón secundario */
 .btn-secundario {
-    background-color: #ffffff;
-    color: var(--color-primario);
+    background-color: var(--color-fondo-control);
+    color: var(--color-primario-oscuro);
     border: 2px solid var(--color-primario);
 }
 
@@ -170,11 +213,10 @@ p {
 
 /* Estado deshabilitado claramente diferenciado (RA5 + RA6) */
 .btn:disabled {
-    background-color: #595959;
-    border-color: #595959;
+    background-color: var(--color-deshabilitado);
+    border-color: var(--color-deshabilitado);
     color: #ffffff;
     cursor: not-allowed;
-    opacity: 0.9;
 }
 
 /* ==========================================================================
@@ -193,21 +235,21 @@ p {
 
 .enlace-volver {
     display: inline-block;
-    color: var(--color-primario);
+    color: var(--color-primario-oscuro);
     font-weight: bold;
     text-decoration: underline;
     margin-bottom: 1.25rem;
 }
 
 .enlace-volver:hover {
-    color: var(--color-primario-oscuro);
+    color: var(--color-primario);
 }
 
 /* ==========================================================================
    Página de Inicio (index.html)
    ========================================================================== */
 .hero {
-    background-color: var(--color-secundario);
+    background-color: var(--color-superficie);
     border: 1px solid var(--color-borde);
     border-radius: 8px;
     padding: 2.5rem 2rem;
@@ -225,7 +267,7 @@ p {
    Catálogo, Filtros y Grid (catalogo.html)
    ========================================================================== */
 .filtros {
-    background-color: var(--color-secundario);
+    background-color: var(--color-superficie);
     border: 1px solid var(--color-borde);
     border-radius: 8px;
     padding: 1.25rem;
@@ -251,7 +293,6 @@ p {
     color: var(--color-texto-suave);
 }
 
-/* 1. En la sección Catálogo, Filtros y Grid: evita desbordamiento en móviles < 360px */
 .catalogo-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
@@ -259,7 +300,7 @@ p {
 }
 
 .tarjeta {
-    background-color: #ffffff;
+    background-color: var(--color-fondo-control);
     border: 1px solid var(--color-borde);
     border-radius: 8px;
     padding: 1.25rem;
@@ -268,7 +309,6 @@ p {
     justify-content: space-between;
 }
 
-/* Variante reutilizable + expansión en Grid (RA2) */
 .tarjeta-destacada {
     border: 2px solid var(--color-primario);
     background-color: var(--color-destacado-bg);
@@ -284,7 +324,7 @@ p {
     display: inline-block;
     align-self: flex-start;
     background-color: var(--color-primario-oscuro);
-    color: #ffffff;
+    color: var(--color-texto-inverso);
     font-size: 0.85rem;
     font-weight: bold;
     padding: 0.2rem 0.6rem;
@@ -299,7 +339,7 @@ p {
     border-radius: 4px;
     border: 1px solid var(--color-borde);
     margin-bottom: 0.85rem;
-    background-color: var(--color-secundario);
+    background-color: var(--color-superficie);
 }
 
 .tarjeta .precio {
@@ -329,7 +369,7 @@ p {
     padding: 0.6rem 1rem;
     font-weight: bold;
     background-color: var(--color-primario-oscuro);
-    color: #ffffff;
+    color: var(--color-texto-inverso);
     border: 2px solid var(--color-primario-oscuro);
     border-radius: 4px;
     text-decoration: underline;
@@ -342,7 +382,7 @@ p {
     display: flex;
     flex-wrap: wrap;
     gap: 2rem;
-    background-color: var(--color-secundario);
+    background-color: var(--color-superficie);
     border: 1px solid var(--color-borde);
     border-radius: 8px;
     padding: 1.5rem;
@@ -358,7 +398,7 @@ p {
     object-fit: cover;
     border-radius: 6px;
     border: 1px solid var(--color-borde);
-    background-color: #ffffff;
+    background-color: var(--color-fondo-control);
 }
 
 .detalle-info {
@@ -435,7 +475,7 @@ p {
 }
 
 .fila-total {
-    background-color: var(--color-secundario);
+    background-color: var(--color-superficie);
     font-size: 1.2rem;
     font-weight: bold;
     color: var(--color-primario-oscuro);
@@ -477,7 +517,7 @@ legend {
 .sub-fieldset {
     margin-top: 1rem;
     margin-bottom: 1rem;
-    background-color: var(--color-secundario);
+    background-color: var(--color-superficie);
 }
 
 .campo {
@@ -491,12 +531,7 @@ legend {
     margin-bottom: 0.35rem;
 }
 
-input[type="text"],
-input[type="email"],
-input[type="password"],
-input[type="tel"],
-input[type="date"],
-input[type="search"],
+input:not([type="radio"]):not([type="checkbox"]),
 select,
 textarea {
     width: 100%;
@@ -504,7 +539,7 @@ textarea {
     font-family: inherit;
     font-size: 1rem;
     color: var(--color-texto);
-    background-color: #ffffff;
+    background-color: var(--color-fondo-control);
     border: 2px solid var(--color-borde);
     border-radius: 4px;
 }
@@ -533,7 +568,7 @@ textarea {
    Pie de Página Común (RA2)
    ========================================================================== */
 footer {
-    background-color: var(--color-primario-oscuro);
+    background-color: #00264d;
     color: #ffffff;
     text-align: center;
     padding: 1.25rem 1.5rem;
@@ -548,8 +583,6 @@ footer p {
    Punto de ruptura útil para pantallas pequeñas / móvil (<= 600px)
    ========================================================================== */
 @media (max-width: 600px) {
-
-    /* Ajuste de márgenes exteriores en móvil para ganar espacio útil */
     header {
         padding: 1rem;
     }
@@ -558,7 +591,6 @@ footer p {
         padding: 1.25rem 1rem;
     }
 
-    /* Cabecera apilada y centrada */
     .contenedor-cabecera {
         flex-direction: column;
         text-align: center;
@@ -568,7 +600,6 @@ footer p {
         justify-content: center;
     }
 
-    /* Adaptación de filtros en catalogo.html: apilados a ancho completo */
     .barra-filtros {
         flex-direction: column;
         align-items: stretch;
@@ -584,7 +615,6 @@ footer p {
         margin-top: 0.25rem;
     }
 
-    /* Reorganización de filas en carrito.html para evitar apretones */
     .fila-carrito {
         flex-direction: column;
         align-items: stretch;
@@ -597,7 +627,7 @@ footer p {
 
     .controles-cantidad {
         justify-content: space-between;
-        background-color: var(--color-secundario);
+        background-color: var(--color-superficie);
         padding: 0.5rem;
         border-radius: 4px;
     }
@@ -609,7 +639,6 @@ footer p {
         padding-top: 0.5rem;
     }
 
-    /* Botones de acción a ancho completo para uso táctil */
     .acciones-carrito {
         flex-direction: column;
     }
