@@ -1,0 +1,140 @@
+$color-cabecera: #004494;
+$color-primario: #0056b3;
+$color-primario-oscuro: #003366;
+$color-pie: #00264d;
+$color-superficie: #f4f6f9;
+$color-texto: #222222;
+$color-borde: #767676;
+$color-foco: #8a3600;
+$color-foco-claro: #ffcc00;
+$radio-borde: 0.5rem;
+$espacio-base: 1rem;
+
+@mixin estilo-estado($fondo, $texto, $borde) {
+    display: inline-block;
+    align-self: flex-start;
+    background-color: $fondo;
+    color: $texto;
+    border: 1px solid $borde;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.2rem 0.7rem;
+}
+
+*:focus-visible {
+    outline: 3px solid $color-foco;
+    outline-offset: 3px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: $color-texto;
+    background-color: #ffffff;
+}
+
+.cabecera-portal {
+    background-color: $color-cabecera;
+    color: #ffffff;
+}
+
+.marca-portal {
+    font-size: 1.25rem;
+}
+
+.enlace-cabecera {
+    color: #ffffff;
+    font-weight: 700;
+    border-radius: 0.35rem;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.enlace-cabecera:hover,
+.enlace-cabecera:focus-visible {
+    background-color: $color-pie;
+    color: #ffffff;
+}
+
+.enlace-cabecera:focus-visible {
+    outline-color: $color-foco-claro;
+}
+
+.titulo-principal {
+    color: $color-primario-oscuro;
+    font-size: 1.65rem;
+    font-weight: 700;
+}
+
+.ficha-instalacion {
+    border: 1px solid $color-borde;
+    border-radius: $radio-borde;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.12);
+    }
+
+    .card-title {
+        color: $color-primario-oscuro;
+        font-weight: 700;
+    }
+
+    .dato-tarifa {
+        font-weight: 700;
+        color: $color-primario-oscuro;
+        font-size: 1.05rem;
+    }
+
+    .nota-sin-accion {
+        background-color: $color-superficie;
+        border: 1px solid $color-borde;
+        border-radius: 0.35rem;
+        padding: 0.55rem 0.75rem;
+        font-size: 0.9rem;
+        color: $color-texto;
+    }
+}
+
+.estado-disponible {
+    @include estilo-estado(#e6f4ea, #13522b, #13522b);
+}
+
+.estado-demanda {
+    @include estilo-estado(#fff8e6, #7a4900, #8a5a00);
+}
+
+.btn-primario-tc {
+    background-color: $color-primario;
+    border: 2px solid $color-primario;
+    color: #ffffff;
+    font-weight: 700;
+    padding: 0.55rem $espacio-base;
+}
+
+.btn-primario-tc:hover,
+.btn-primario-tc:focus-visible {
+    background-color: $color-primario-oscuro;
+    border-color: $color-primario-oscuro;
+    color: #ffffff;
+}
+
+.pie-portal {
+    background-color: $color-pie;
+    color: #ffffff;
+}
+
+@media (min-width: 768px) {
+    .marca-portal {
+        font-size: 1.4rem;
+    }
+
+    .titulo-principal {
+        font-size: 2rem;
+    }
+
+    .ficha-instalacion .card-body {
+        padding: 1.25rem;
+    }
+}

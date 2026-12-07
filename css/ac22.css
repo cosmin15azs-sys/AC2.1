@@ -1,0 +1,132 @@
+*:focus-visible {
+    outline: 3px solid #8a3600;
+    outline-offset: 3px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222222;
+    background-color: #ffffff;
+}
+
+.cabecera-portal {
+    background-color: #004494;
+    color: #ffffff;
+}
+
+.marca-portal {
+    font-size: 1.25rem;
+}
+
+.enlace-cabecera {
+    color: #ffffff;
+    font-weight: 700;
+    border-radius: 0.35rem;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.enlace-cabecera:hover,
+.enlace-cabecera:focus-visible {
+    background-color: #00264d;
+    color: #ffffff;
+}
+
+.enlace-cabecera:focus-visible {
+    outline-color: #ffcc00;
+}
+
+.titulo-principal {
+    color: #003366;
+    font-size: 1.65rem;
+    font-weight: 700;
+}
+
+.ficha-instalacion {
+    border: 1px solid #767676;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ficha-instalacion:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.12);
+}
+
+.ficha-instalacion .card-title {
+    color: #003366;
+    font-weight: 700;
+}
+
+.ficha-instalacion .dato-tarifa {
+    font-weight: 700;
+    color: #003366;
+    font-size: 1.05rem;
+}
+
+.ficha-instalacion .nota-sin-accion {
+    background-color: #f4f6f9;
+    border: 1px solid #767676;
+    border-radius: 0.35rem;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.9rem;
+    color: #222222;
+}
+
+.estado-disponible {
+    display: inline-block;
+    align-self: flex-start;
+    background-color: #e6f4ea;
+    color: #13522b;
+    border: 1px solid #13522b;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.2rem 0.7rem;
+}
+
+.estado-demanda {
+    display: inline-block;
+    align-self: flex-start;
+    background-color: #fff8e6;
+    color: #7a4900;
+    border: 1px solid #8a5a00;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.2rem 0.7rem;
+}
+
+.btn-primario-tc {
+    background-color: #0056b3;
+    border: 2px solid #0056b3;
+    color: #ffffff;
+    font-weight: 700;
+    padding: 0.55rem 1rem;
+}
+
+.btn-primario-tc:hover,
+.btn-primario-tc:focus-visible {
+    background-color: #003366;
+    border-color: #003366;
+    color: #ffffff;
+}
+
+.pie-portal {
+    background-color: #00264d;
+    color: #ffffff;
+}
+
+@media (min-width: 768px) {
+    .marca-portal {
+        font-size: 1.4rem;
+    }
+
+    .titulo-principal {
+        font-size: 2rem;
+    }
+
+    .ficha-instalacion .card-body {
+        padding: 1.25rem;
+    }
+}

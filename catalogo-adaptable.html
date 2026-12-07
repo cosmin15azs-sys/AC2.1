@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo Adaptable - Polideportivo Municipal Tres Cantos</title>
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/ac22.css">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <header class="cabecera-portal py-3">
+        <div
+            class="container d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2">
+            <span class="marca-portal fw-bold">Polideportivo Municipal Tres Cantos</span>
+            <nav aria-label="Navegación de retorno">
+                <ul class="nav gap-2">
+                    <li class="nav-item">
+                        <a class="nav-link enlace-cabecera px-3 py-2" href="index.html">Volver a Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link enlace-cabecera px-3 py-2" href="catalogo.html">Catálogo completo</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container py-4 flex-grow-1">
+        <section class="mb-4">
+            <h1 class="titulo-principal mb-2">Selección rápida de pistas deportivas</h1>
+            <p class="lead mb-0">Consulta las cuatro instalaciones municipales más demandadas en Tres Cantos, comprueba
+                su disponibilidad y accede directamente a su ficha técnica o solicitud de reserva.</p>
+        </section>
+
+        <section aria-labelledby="titulo-instalaciones">
+            <h2 id="titulo-instalaciones" class="h4 mb-3">Instalaciones destacadas</h2>
+
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+                <div class="col">
+                    <article class="card h-100 ficha-instalacion">
+                        <img src="img/futsal.jpg" class="card-img-top img-fluid"
+                            alt="Pista cubierta de fútbol sala con suelo de parqué sintético y porterías reglamentarias">
+                        <div class="card-body d-flex flex-column">
+                            <span class="estado-ficha estado-disponible mb-2">Disponible hoy</span>
+                            <h3 class="card-title h5">Pista Cubierta de Fútbol Sala</h3>
+                            <p class="card-text">Pabellón interior con suelo de parqué sintético reglamentario de 40x20
+                                metros y vestuarios incluidos.</p>
+                            <p class="dato-tarifa mb-3">15,00 € / hora · Cubierta</p>
+                            <a href="detalle.html" class="btn btn-primario-tc mt-auto">Ver detalles</a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col">
+                    <article class="card h-100 ficha-instalacion">
+                        <img src="img/f7.jpg" class="card-img-top img-fluid"
+                            alt="Campo exterior de fútbol 7 de césped artificial con iluminación perimetral">
+                        <div class="card-body d-flex flex-column">
+                            <span class="estado-ficha estado-disponible mb-2">Disponible hoy</span>
+                            <h3 class="card-title h5">Campo de Fútbol 7</h3>
+                            <p class="card-text">Terreno exterior de césped artificial de última generación con
+                                iluminación LED perimetral.</p>
+                            <p class="dato-tarifa mb-3">25,00 € / hora · Exterior</p>
+                            <a href="formulario.html" class="btn btn-primario-tc mt-auto">Solicitar reserva</a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col">
+                    <article class="card h-100 ficha-instalacion">
+                        <img src="img/padel.jpg" class="card-img-top img-fluid"
+                            alt="Pista de pádel acristalada con césped sintético azul y red reglamentaria">
+                        <div class="card-body d-flex flex-column">
+                            <span class="estado-ficha estado-demanda mb-2">Últimas franjas</span>
+                            <h3 class="card-title h5">Pista de Pádel Cristales</h3>
+                            <p class="card-text">Pista acristalada semicubierta con césped sintético fibrilado y acceso
+                                directo a vestuarios.</p>
+                            <p class="dato-tarifa mb-3">12,00 € / hora · Semicubierta</p>
+                            <a href="formulario.html" class="btn btn-primario-tc mt-auto">Solicitar reserva</a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col">
+                    <article class="card h-100 ficha-instalacion">
+                        <img src="img/tenis.jpg" class="card-img-top img-fluid"
+                            alt="Pista exterior de tenis con superficie de resina azul y cerramiento antiviento">
+                        <div class="card-body d-flex flex-column">
+                            <span class="estado-ficha estado-demanda mb-2">Solo presencial</span>
+                            <h3 class="card-title h5">Pista de Tenis Rápida</h3>
+                            <p class="card-text">Pista exterior de resina acrílica homologada con cerramiento antiviento
+                                para juego individual o dobles.</p>
+                            <p class="dato-tarifa mb-3">10,00 € / hora · Exterior</p>
+                            <p class="nota-sin-accion mt-auto mb-0">Reserva presencial en recepción (solicitud web no
+                                implementada).</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie-portal py-3 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2026 Polideportivo Municipal Tres Cantos. Proyecto DIW.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

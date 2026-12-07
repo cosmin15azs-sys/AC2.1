@@ -47,4 +47,4 @@ Se ha seleccionado la página `catalogo.html` (Catálogo de instalaciones deport
   2. Se añadió `@media (max-width: 400px)` en `css/estilos.css` para permitir `flex-wrap: wrap` en `.controles-cantidad`, garantizar un tamaño táctil mínimo de `44x44px` en los botones `-` y `+`, y ajustar el tamaño de `header h1` (`1.2rem`) y `nav a`.
 * **Contenido con desplazamiento horizontal por naturaleza:** Ningún elemento requiere desplazamiento horizontal en este sitio, ya que todos los bloques y formularios se adaptan verticalmente al ancho disponible.
 
-![Captura pantalla – Comprobación 200% zoom](../img/zoom_200_UD2.8_Diseno_adaptable_II_EJERCICIO_2.png)
+![Captura pantalla – Comprobación 200% zoom](../docs/zoom_200_UD2.8_Diseno_adaptable_II_EJERCICIO_2.png)
